@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA Store — Modern E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <!-- Logo -->
+      <a href="#" class="nav-logo" onclick="showSection('home')">
+        <span class="logo-icon">⬡</span>
+        <span>NOVA<span class="logo-accent">Store</span></span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off" />
+        <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Dark Mode Toggle -->
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <!-- Wishlist -->
+        <button class="icon-btn" onclick="showSection('wishlist')" title="Wishlist">
+          <span>♡</span>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button class="icon-btn cart-btn" onclick="toggleCart()" title="Cart">
+          <span>🛒</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- Auth Button -->
+        <div id="authNav">
+          <button class="btn btn-outline btn-sm" onclick="showSection('auth')">Sign In</button>
+        </div>
+        <div id="userNav" style="display:none;">
+          <div class="user-menu">
+            <button class="user-avatar" onclick="toggleUserMenu()" id="userAvatarBtn">
+              <span id="userInitial">U</span>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="#" onclick="showSection('orders')">📦 My Orders</a>
+              <a href="#" onclick="showSection('wishlist')">♡ Wishlist</a>
+              <a href="#" onclick="logoutUser()">↩ Sign Out</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <nav>
+        <a href="#" onclick="filterCategory('all'); closeMobileMenu()">All Products</a>
+        <a href="#" onclick="filterCategory('Electronics'); closeMobileMenu()">Electronics</a>
+        <a href="#" onclick="filterCategory('Fashion'); closeMobileMenu()">Fashion</a>
+        <a href="#" onclick="filterCategory('Home'); closeMobileMenu()">Home</a>
+        <a href="#" onclick="filterCategory('Sports'); closeMobileMenu()">Sports</a>
+        <hr />
+        <a href="#" onclick="showSection('wishlist'); closeMobileMenu()">♡ Wishlist</a>
+        <a href="#" onclick="showSection('orders'); closeMobileMenu()">📦 Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="section-home">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">New Season Arrivals</p>
+          <h1 class="hero-title">Discover<br /><span class="hero-accent">Premium</span><br />Products</h1>
+          <p class="hero-sub">Curated gear, fashion, and tech — delivered fast.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">
+              Shop Now →
+            </button>
+            <button class="btn btn-ghost btn-lg" onclick="filterCategory('Electronics')">
+              View Electronics
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>8+</strong><span>Products</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>Fast</strong><span>Shipping</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>24/7</strong><span>Support</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-blob"></div>
+          <div class="hero-card-preview">
+            <div class="floating-card fc1">📱<span>Latest Tech</span></div>
+            <div class="floating-card fc2">👟<span>New Fashion</span></div>
+            <div class="floating-card fc3">🏠<span>Home Picks</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Bar -->
+      <div class="category-bar" id="products-section">
+        <div class="container">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-cat="all" onclick="filterCategory('all')">All</button>
+            <button class="cat-tab" data-cat="Electronics" onclick="filterCategory('Electronics')">⚡ Electronics</button>
+            <button class="cat-tab" data-cat="Fashion" onclick="filterCategory('Fashion')">👗 Fashion</button>
+            <button class="cat-tab" data-cat="Home" onclick="filterCategory('Home')">🏠 Home</button>
+            <button class="cat-tab" data-cat="Sports" onclick="filterCategory('Sports')">🏃 Sports</button>
+          </div>
+          <div class="sort-bar">
+            <label for="sortSelect">Sort:</label>
+            <select id="sortSelect" onchange="sortProducts(this.value)">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+              <option value="name-asc">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Products</h2>
+          <p class="section-sub" id="productCount"></p>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <!-- Products injected by JS -->
+        </div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">🔍</div>
+          <h3>No products found</h3>
+          <p>Try a different search or category.</p>
+          <button class="btn btn-primary" onclick="clearSearch(); filterCategory('all')">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AUTH SECTION ===== -->
+    <section id="section-auth" style="display:none;">
+      <div class="auth-page">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Register</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" onsubmit="loginUser(event)" novalidate>
+            <h2>Welcome Back</h2>
+            <p class="form-sub">Sign in to your NOVA account</p>
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" required />
+              <span class="field-error" id="loginEmailErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="loginPassword" placeholder="••••••••" required />
+                <button type="button" class="eye-btn" onclick="togglePass('loginPassword', this)">👁</button>
+              </div>
+              <span class="field-error" id="loginPassErr"></span>
+            </div>
+            <div class="form-msg" id="loginMsg"></div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            <p class="form-alt">No account? <a href="#" onclick="switchAuthTab('register')">Register</a></p>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" style="display:none;" onsubmit="registerUser(event)" novalidate>
+            <h2>Create Account</h2>
+            <p class="form-sub">Join NOVA Store today</p>
+            <div class="form-group">
+              <label for="regName">Full Name</label>
+              <input type="text" id="regName" placeholder="Jane Smith" required />
+              <span class="field-error" id="regNameErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input type="email" id="regEmail" placeholder="you@example.com" required />
+              <span class="field-error" id="regEmailErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="regPassword" placeholder="Min 6 characters" required />
+                <button type="button" class="eye-btn" onclick="togglePass('regPassword', this)">👁</button>
+              </div>
+              <span class="field-error" id="regPassErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="regConfirm">Confirm Password</label>
+              <div class="password-wrap">
+                <input type="password" id="regConfirm" placeholder="Repeat password" required />
+                <button type="button" class="eye-btn" onclick="togglePass('regConfirm', this)">👁</button>
+              </div>
+              <span class="field-error" id="regConfirmErr"></span>
+            </div>
+            <div class="form-msg" id="registerMsg"></div>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            <p class="form-alt">Have an account? <a href="#" onclick="switchAuthTab('login')">Sign In</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WISHLIST SECTION ===== -->
+    <section id="section-wishlist" style="display:none;">
+      <div class="container page-section">
+        <div class="page-header">
+          <button class="back-btn" onclick="showSection('home')">← Back</button>
+          <h2>My Wishlist</h2>
+        </div>
+        <div class="product-grid" id="wishlistGrid"></div>
+        <div class="empty-state" id="wishlistEmpty" style="display:none;">
+          <div class="empty-icon">♡</div>
+          <h3>Your wishlist is empty</h3>
+          <p>Save products you love to find them easily.</p>
+          <button class="btn btn-primary" onclick="showSection('home')">Browse Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ORDERS SECTION ===== -->
+    <section id="section-orders" style="display:none;">
+      <div class="container page-section">
+        <div class="page-header">
+          <button class="back-btn" onclick="showSection('home')">← Back</button>
+          <h2>Order History</h2>
+        </div>
+        <div id="ordersList"></div>
+        <div class="empty-state" id="ordersEmpty" style="display:none;">
+          <div class="empty-icon">📦</div>
+          <h3>No orders yet</h3>
+          <p>Your completed orders will appear here.</p>
+          <button class="btn btn-primary" onclick="showSection('home')">Start Shopping</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="showSection('home')">
+            <span class="logo-icon">⬡</span>
+            <span>NOVA<span class="logo-accent">Store</span></span>
+          </a>
+          <p>Modern e-commerce for modern people. Quality products, fast shipping, great service.</p>
+          <div class="footer-social">
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="Instagram">◎</a>
+            <a href="#" title="Facebook">ƒ</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#" onclick="filterCategory('Electronics'); showSection('home')">Electronics</a>
+          <a href="#" onclick="filterCategory('Fashion'); showSection('home')">Fashion</a>
+          <a href="#" onclick="filterCategory('Home'); showSection('home')">Home & Living</a>
+          <a href="#" onclick="filterCategory('Sports'); showSection('home')">Sports</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="#" onclick="showSection('auth')">Sign In</a>
+          <a href="#" onclick="switchAuthTab('register'); showSection('auth')">Register</a>
+          <a href="#" onclick="showSection('orders')">My Orders</a>
+          <a href="#" onclick="showSection('wishlist')">Wishlist</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping Policy</a>
+          <a href="#">Returns</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 NOVAStore. Built for learning purposes.</p>
+        <p>HTML5 · CSS3 · Vanilla JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== CART DRAWER ===================== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- Cart items injected by JS -->
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <!-- Cart totals + checkout button -->
+    </div>
+  </aside>
+
+  <!-- ===================== PRODUCT DETAIL MODAL ===================== -->
+  <div class="modal-overlay" id="productModalOverlay" onclick="closeProductModal(event)">
+    <div class="product-modal" id="productModal">
+      <button class="close-btn modal-close" onclick="closeProductModalDirect()">✕</button>
+      <div class="product-modal-inner" id="productModalContent">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CHECKOUT MODAL ===================== -->
+  <div class="modal-overlay" id="checkoutOverlay" onclick="closeCheckoutModal(event)">
+    <div class="checkout-modal" id="checkoutModal">
+      <button class="close-btn modal-close" onclick="closeCheckoutModalDirect()">✕</button>
+      <h2>Checkout</h2>
+      <p class="form-sub">Almost there! Fill in your details.</p>
+      <form id="checkoutForm" onsubmit="placeOrder(event)" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="chkName">Full Name</label>
+            <input type="text" id="chkName" placeholder="Jane Smith" required />
+            <span class="field-error" id="chkNameErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="chkEmail">Email</label>
+            <input type="email" id="chkEmail" placeholder="you@example.com" required />
+            <span class="field-error" id="chkEmailErr"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="chkPhone">Phone</label>
+            <input type="tel" id="chkPhone" placeholder="+1 555 000 0000" required />
+            <span class="field-error" id="chkPhoneErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="chkCity">City</label>
+            <input type="text" id="chkCity" placeholder="New York" required />
+            <span class="field-error" id="chkCityErr"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="chkAddress">Delivery Address</label>
+          <input type="text" id="chkAddress" placeholder="123 Main Street, Apt 4B" required />
+          <span class="field-error" id="chkAddressErr"></span>
+        </div>
+        <div class="order-summary-mini" id="orderSummaryMini"></div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Place Order →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== ORDER SUCCESS MODAL ===================== -->
+  <div class="modal-overlay" id="successOverlay">
+    <div class="success-modal" id="successModal">
+      <div class="success-anim">✓</div>
+      <h2>Order Placed!</h2>
+      <p id="successMsg"></p>
+      <div class="success-details" id="successDetails"></div>
+      <button class="btn btn-primary" onclick="closeSuccessModal()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
